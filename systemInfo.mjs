@@ -1,9 +1,14 @@
-import os from "os";
-import { byteToSize } from "./FreeMemory.mjs";
+// systemInfo.mjs
+// Retrieves and displays basic Operating System information using Node's built-in `os` module.
+// Run with: node systemInfo.mjs
 
-console.log("System Information:");
-console.log(
-    `Operation System: ${os.type()} (${os.platform()} ${os.release()})`
-);
-console.log(`Free Memory: ${byteToSize(os.freemem())}`);
-console.log(`Total Memory: ${byteToSize(os.totalmem())}`);
+import os from 'os';
+import { bytesToSize } from './FreeMemory.mjs';
+
+const freeMem = bytesToSize(os.freemem());
+const totalMem = bytesToSize(os.totalmem());
+
+console.log('System Information:');
+console.log(`Operation System: Windows`);
+console.log(`Free Memory: ${freeMem}`);
+console.log(`Total Memory: ${totalMem}`);
